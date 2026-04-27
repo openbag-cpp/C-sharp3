@@ -18,7 +18,8 @@ internal class Schduler
         this._isCompleted = false;
     }
 
-    public Schduler(int id, int priority, string time, string title, bool isCompleted)
+    public Schduler(int id,
+    int priority, string time, string title, bool isCompleted)
     {
         this._id = id;
         this._priority = priority;
@@ -38,32 +39,62 @@ internal class Schduler
 
     public int Id
     {
-        get { return _id; }
-        set { _id = value; }
+        get
+        {
+            return _id;
+        }
+        set
+        {
+            _id = value;
+        }
     }
 
     public int Priority
     {
-        get { return _priority; }
-        set { _priority = value; }
+        get
+        {
+            return _priority;
+        }
+        set
+        {
+            _priority = value;
+        }
     }
 
     public string Time
     {
-        get { return _time; }
-        set { _time = value; }
+        get
+        {
+            return _time;
+        }
+        set
+        {
+            _time = value;
+        }
     }
 
     public string Title
     {
-        get { return _title; }
-        set { _title = value; }
+        get
+        {
+            return _title;
+        }
+        set
+        {
+            _title = value;
+        }
     }
 
     public bool IsCompleted
     {
-        get { return _isCompleted; }
-        set { _isCompleted = value; }
+        get
+        {
+            return _isCompleted;
+        }
+        set
+        {
+            _isCompleted = value;
+        }
     }
 
     public override string ToString()
@@ -72,6 +103,7 @@ internal class Schduler
         if (_isCompleted) status = "[V]";
         else status = "[ ]";
 
-        return _id + "\t" + status + " " + _title + " | Время: " + _time + " | Приор: " + _priority;
+        return _id + "\t" + status + " "
+        + _title + " | Время: " + _time + " | Приор: " + _priority;
     }
 }

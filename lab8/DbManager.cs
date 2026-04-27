@@ -5,11 +5,15 @@ namespace lab7
 {
     internal class DbManager
     {
-        private string _fileName = "/home/openbag/Desktop/c#-labs/lab8/lab8/database.bin";
+        private string _fileName;
+        private string _baseDirectory;
         public List<Schduler> Tasks = new List<Schduler>();
 
         public DbManager()
         {
+            this._fileName = "";
+            this._baseDirectory = "/home/openbag/Desktop/c#-labs/lab8/lab8/";
+
             Tasks = ReadFromFile();
 
             if (Tasks.Count == 0)
@@ -17,6 +21,21 @@ namespace lab7
                 SeedData();
                 SaveToFile();
             }
+        }
+
+        public void InitializeDatabase()
+        {
+            Console.Write("Введите название нового файла базы данных: ");
+            string input = Console.ReadLine();
+            _fileName = _baseDirectory + input;
+
+            Tasks.Clear();
+
+            SeedData();
+
+            SaveToFile();
+
+            Console.WriteLine("Файл успешно создан.");
         }
 
         public List<Schduler> ReadFromFile()
@@ -50,6 +69,29 @@ namespace lab7
             return tempTasks;
         }
 
+        public void SelectAndReadDatabase()
+        {
+            Console.Write("Введите название файла базы данных для чтения: ");
+            string input = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                Console.WriteLine("Имя файла не может быть пустым.");
+                return;
+            }
+
+            _fileName = _baseDirectory + input;
+
+            if (File.Exists(_fileName))
+            {
+                Tasks = ReadFromFile();
+                Console.WriteLine("Успешно загружено.");
+            }
+            else
+            {
+                Console.WriteLine("Ошибка: Файл с таким названием не найден.");
+            }
+        }
         public void SaveToFile()
         {
             try

@@ -13,12 +13,15 @@ namespace lab7
             while (!exit)
             {
                 Console.WriteLine("\n--- МЕНЮ ПЛАНИРОВЩИКА ---");
-                Console.WriteLine("1. Просмотр базы");
+                Console.WriteLine("1. Инициализация базы данных");
                 Console.WriteLine("2. Добавить задачу");
                 Console.WriteLine("3. Удалить по ID");
                 Console.WriteLine("4. Важные (Приоритет >= 4)");
                 Console.WriteLine("5. Невыполненные");
-                Console.WriteLine("6. Статистика");
+                Console.WriteLine("6. Средний приоритет");
+                Console.WriteLine("7. Завершено задач");
+                Console.WriteLine("8. Просмотр базы");
+                Console.WriteLine("9. Чтение и выбор базы данных");
                 Console.WriteLine("0. Выход");
                 Console.Write("\nВыбор: ");
 
@@ -28,8 +31,8 @@ namespace lab7
                 switch (choice)
                 {
                     case "1":
-                        Console.WriteLine("ID\tСтатус\tЗаголовок\tВремя\tПриоритет");
-                        foreach (var t in db.Tasks) Console.WriteLine(t.ToString());
+                        Console.WriteLine("Инициализация базы данных");
+                        db.InitializeDatabase();
                         break;
 
                     case "2":
@@ -70,18 +73,33 @@ namespace lab7
                         break;
 
                     case "4":
+                        Console.WriteLine("Важные (Приоритет >= 4)");
                         var high = db.GetHighPriorityTasks(4);
                         foreach (var t in high) Console.WriteLine(t.ToString());
                         break;
 
                     case "5":
+                        Console.WriteLine("Невыполненные");
                         var unfinished = db.GetUnfinishedTasks();
                         foreach (var t in unfinished) Console.WriteLine(t.ToString());
                         break;
 
                     case "6":
-                        Console.WriteLine("Средний приоритет: " + db.GetAveragePriority());
+                        Console.WriteLine("Средний проритет: " + db.GetAveragePriority());
+                        break;
+
+                    case "7":
                         Console.WriteLine("Завершено задач: " + db.GetCompletedCount());
+                        break;
+
+                    case "8":
+                        Console.WriteLine("ID\tСтатус\tЗаголовок\tВремя\tПриоритет");
+                        foreach (var t in db.Tasks) Console.WriteLine(t.ToString());
+                        break;
+
+                    case "9":
+                        Console.WriteLine("Чтение базы данных");
+                        db.SelectAndReadDatabase();
                         break;
 
                     case "0":
@@ -91,6 +109,7 @@ namespace lab7
                     default:
                         Console.WriteLine("Неверный пункт.");
                         break;
+
                 }
             }
         }
